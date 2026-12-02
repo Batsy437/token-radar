@@ -138,3 +138,12 @@ footer p { margin: 4px 0; }
   main, footer { padding-left: 14px; padding-right: 14px; }
   .count { margin-left: 0; }
 }
+/* Detail mode: the detail view is the whole page. Hiding the header,
+   the method note, the filters and the board gives the farm plan the
+   full viewport instead of leaving it below the fold. */
+body.detail-open .top,
+body.detail-open .method,
+body.detail-open .controls,
+body.detail-open .table-wrap { display: none; }
+body.detail-open main { padding-top: 16px; }
+body.detail-open .detail { margin-bottom: 0; }
