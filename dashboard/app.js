@@ -119,12 +119,13 @@ function openDetail(slug) {
   if (!r) return;
   var m = impliedValue(r.tvl_usd, r.change_7d, r.age_days);
   var steps = r.farm_steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+  var chainList = r.chains.slice(0, 3).join(", ") + (r.chains.length > 3 ? " +" + (r.chains.length - 3) : "");
   document.getElementById("detail-body").innerHTML =
     "<h2>" + esc(r.name) + "</h2>" +
-    '<p class="dsub">' + esc(r.slug) + " · " + esc(r.category || "No category") + " · " + esc(r.chains.join(", ")) + "</p>" +
+    '<p class="dsub">' + esc(r.slug) + " · " + esc(r.category || "No category") + " · " + esc(chainList) + "</p>" +
     '<div class="stats">' +
-    '<div class="stat"><div class="k">Implied value</div><div class="v gold">' + fmtUsdFull(r.implied_value_usd) + "</div></div>" +
-    '<div class="stat"><div class="k">TVL</div><div class="v">' + fmtUsdFull(r.tvl_usd) + "</div></div>" +
+    '<div class="stat"><div class="k">Implied value</div><div class="v gold">' + fmtUsd(r.implied_value_usd) + "</div></div>" +
+    '<div class="stat"><div class="k">TVL</div><div class="v">' + fmtUsd(r.tvl_usd) + "</div></div>" +
     '<div class="stat"><div class="k">7-day change</div><div class="v">' + (r.change_7d === null ? "—" : (r.change_7d >= 0 ? "+" : "") + r.change_7d.toFixed(1) + "%") + "</div></div>" +
     '<div class="stat"><div class="k">Tracked</div><div class="v">' + fmtAge(r.age_days) + "</div></div>" +
     '<div class="stat"><div class="k">Board rank</div><div class="v">#' + r.rank + "</div></div>" +
@@ -141,7 +142,9 @@ function openDetail(slug) {
     "The protocol records no token in the snapshot; that is not proof it has none.</p>";
   document.getElementById("detail").hidden = false;
   document.getElementById("board-wrap").hidden = true;
-  document.getElementById("detail").scrollIntoView();
+  document.getElementById("method").hidden = true;
+  document.getElementById("controls").hidden = true;
+  window.scrollTo(0, 0);
   if (location.hash !== "#protocol=" + slug) {
     history.replaceState(null, "", "#protocol=" + slug);
   }
@@ -150,6 +153,8 @@ function openDetail(slug) {
 function closeDetail() {
   document.getElementById("detail").hidden = true;
   document.getElementById("board-wrap").hidden = false;
+  document.getElementById("method").hidden = false;
+  document.getElementById("controls").hidden = false;
   history.replaceState(null, "", location.pathname + location.search);
 }
 
