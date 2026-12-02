@@ -141,9 +141,7 @@ function openDetail(slug) {
     '<p class="note">Implied value is this entry&rsquo;s own claim, not a prediction that a token will launch. ' +
     "The protocol records no token in the snapshot; that is not proof it has none.</p>";
   document.getElementById("detail").hidden = false;
-  document.getElementById("board-wrap").hidden = true;
-  document.getElementById("method").hidden = true;
-  document.getElementById("controls").hidden = true;
+  document.body.classList.add("detail-open");
   window.scrollTo(0, 0);
   if (location.hash !== "#protocol=" + slug) {
     history.replaceState(null, "", "#protocol=" + slug);
@@ -152,9 +150,7 @@ function openDetail(slug) {
 
 function closeDetail() {
   document.getElementById("detail").hidden = true;
-  document.getElementById("board-wrap").hidden = false;
-  document.getElementById("method").hidden = false;
-  document.getElementById("controls").hidden = false;
+  document.body.classList.remove("detail-open");
   history.replaceState(null, "", location.pathname + location.search);
 }
 
