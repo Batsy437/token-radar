@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — Pre-Token Protocol Launches, Ranked</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◉</div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Which pre-token protocol is worth farming next — and what to do about it.</p>
+    </div>
+  </div>
+  <div class="meta">
+    <span id="asof"></span>
+    <span id="counts"></span>
+  </div>
+</header>
+<main>
+  <section class="method">
+    <h2>How the board is ranked</h2>
+    <p>Implied value = TVL &times; 0.8 &times; growth &times; age. Growth is the protocol&rsquo;s seven-day TVL change, clamped to &plusmn;50%. Age rewards running a long time with no token: a year tracked adds about a third, two years about two-fifths, levelling off after that. The value is this entry&rsquo;s own claim — not a prediction that a token will launch.</p>
+    <p class="note">&ldquo;Records no token&rdquo; means the protocol&rsquo;s DefiLlama record carries no token. It is not proof the protocol has none. Protocols whose token already trades are excluded from the launch ranking.</p>
+  </section>
+  <section class="controls">
+    <input id="q" type="search" placeholder="Search name or slug&hellip;" aria-label="Search protocols">
+    <select id="cat" aria-label="Filter by category"></select>
+    <select id="chain" aria-label="Filter by chain"></select>
+    <label class="chk"><input id="watchonly" type="checkbox"> Watchlist only</label>
+    <span id="result-count" class="count"></span>
+  </section>
+  <section class="table-wrap" id="board-wrap">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank" class="num">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="category">Category</th>
+        <th data-sort="chains">Chains</th>
+        <th data-sort="tvl_usd" class="num">TVL</th>
+        <th data-sort="change_7d" class="num">7d</th>
+        <th data-sort="age_days" class="num">Age</th>
+        <th data-sort="implied_value_usd" class="num">Implied value</th>
+        <th>Status</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section id="detail" class="detail" hidden>
+    <button id="detail-close" class="back">&larr; Back to board</button>
+    <div id="detail-body"></div>
+  </section>
+</main>
+<footer>
+  <p>Data: sealed DefiLlama snapshot, as of <span id="asof2"></span>. The board ranks protocols that record no token; the snapshot&rsquo;s protocols that already record a token are excluded from launch ranking.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
